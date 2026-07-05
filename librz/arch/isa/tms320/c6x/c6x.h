@@ -150,6 +150,8 @@ RZ_IPI RzAnalysisILConfig *tms320_c6x_il_config(RZ_NONNULL RzAnalysis *analysis)
 
 RZ_IPI RZ_OWN RzILOpEffect *c6x_lift(const C6xInsn *insn, ut64 pc);
 
+RZ_IPI RZ_OWN RzPVector /*<const char *>*/ *c6x_mnemonics(void);
+
 #ifdef __cplusplus
 }
 #endif
