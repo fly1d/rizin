@@ -765,6 +765,19 @@ static bool set_abstr_pc(RzAbsIntInstance *inst, RzAbsIntState *state, RzAbsIntV
 	return true;
 }
 
+/**
+ * \brief Decide whether the given value, when stored, may be assumed to be a return address
+ *
+ * We define a call as a jump that is preceded by a store (to register or memory) of some value
+ * that may be a matching return address. The store and jump must happen in the same block
+ * and not have any in-edges or other jumps in between them.
+ * This function's implementation defines our notion of what "matching return address" means.
+ * As new edge-cases, e.g. in different architectures, are discovered, it may be refined successively.
+ *
+ * The overall idea of this kind of call identification is from:
+ * Rev.ng: a unified binary analysis framework to recover CFGs and function boundaries (CC 2017)
+ * https://doi.org/10.1145/3033019.3033028
+ */
 static bool value_indicates_ret_addr_write(RzAbsIntRunContext *ctx, RzAbsIntVal *val) {
 	RzBitVector bv;
 	rz_bv_init(&bv, 64);
